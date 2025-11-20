@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHero Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Landing Page Section -->
+    <section id="landing-page" class="landing-container">
+        <div class="landing-content">
+            <div class="logo-container">
+                <svg class="hero-logo" viewBox="0 0 100 100" width="100" height="100">
+                    <path d="M50 90 C 20 90 10 50 50 10 C 90 50 80 90 50 90 Z" fill="#6BAF92" />
+                    <path d="M50 90 C 40 70 40 40 50 10" stroke="#4A8B71" stroke-width="2" fill="none" />
+                </svg>
+            </div>
+            <h1>Cultivate a Greener Future.<br>One Action at a Time.</h1>
+            <button id="enter-garden-btn" class="primary-btn">Enter My Garden</button>
+        </div>
+        <!-- Background Elements -->
+        <div class="bg-particles"></div>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <main id="dashboard" class="dashboard-container hidden">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="icon">🌱</span>
+                <span class="text">My Eco Garden</span>
+            </div>
+            <div class="user-profile">
+                <span class="avatar">EH</span>
+            </div>
+        </header>
+
+        <!-- Digital Garden Canvas -->
+        <section class="garden-section">
+            <div id="garden-canvas" class="garden-canvas">
+                <!-- Plants will be generated here -->
+                <svg id="garden-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice">
+                    <defs>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <g id="sky-layer"></g>
+                    <g id="background-scenery"></g>
+                    <g id="ground-layer"></g>
+                    <g id="river-layer"></g>
+                    <g id="ground-elements"></g>
+                    <g id="plant-layer"></g>
+                    <g id="particle-layer"></g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Action Logging & Metrics Container -->
+        <section class="controls-container">
+
+            <!-- Action Buttons -->
+            <div class="actions-panel">
+                <h3>Log an Action</h3>
+                <div class="action-grid">
+                    <button class="action-btn" data-action="recycle" data-co2="0.5" data-water="0" data-energy="0.1">
+                        <span class="icon">♻️</span>
+                        <span class="label">Recycle</span>
+                    </button>
+                    <button class="action-btn" data-action="transport" data-co2="2.5" data-water="0" data-energy="5">
+                        <span class="icon">🚌</span>
+                        <span class="label">Public Transit</span>
+                    </button>
+                    <button class="action-btn" data-action="water" data-co2="0.1" data-water="50" data-energy="0.2">
+                        <span class="icon">💧</span>
+                        <span class="label">Save Water</span>
+                    </button>
+                    <button class="action-btn" data-action="energy" data-co2="1.0" data-water="0" data-energy="2">
+                        <span class="icon">💡</span>
+                        <span class="label">Save Energy</span>
+                    </button>
+                    <button class="action-btn" data-action="bag" data-co2="0.2" data-water="0" data-energy="0">
+                        <span class="icon">🛍️</span>
+                        <span class="label">Reusable Bag</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Metrics Display -->
+            <div class="metrics-panel">
+                <h3>Your Impact</h3>
+                <div class="metrics-grid">
+                    <!-- CO2 Metric -->
+                    <div class="metric-card">
+                        <div class="ring-container">
+                            <svg viewBox="0 0 100 100" class="progress-ring">
+                                <circle class="ring-bg" cx="50" cy="50" r="40" />
+                                <circle class="ring-progress co2-ring" cx="50" cy="50" r="40" />
+                            </svg>
+                            <div class="metric-value">
+                                <span id="co2-val">0</span>
+                                <span class="unit">kg</span>
+                            </div>
+                        </div>
+                        <span class="metric-label">CO₂ Saved</span>
+                    </div>
+
+                    <!-- Water Metric -->
+                    <div class="metric-card">
+                        <div class="ring-container">
+                            <svg viewBox="0 0 100 100" class="progress-ring">
+                                <circle class="ring-bg" cx="50" cy="50" r="40" />
+                                <circle class="ring-progress water-ring" cx="50" cy="50" r="40" />
+                            </svg>
+                            <div class="metric-value">
+                                <span id="water-val">0</span>
+                                <span class="unit">L</span>
+                            </div>
+                        </div>
+                        <span class="metric-label">Water Conserved</span>
+                    </div>
+
+                    <!-- Energy Metric -->
+                    <div class="metric-card">
+                        <div class="ring-container">
+                            <svg viewBox="0 0 100 100" class="progress-ring">
+                                <circle class="ring-bg" cx="50" cy="50" r="40" />
+                                <circle class="ring-progress energy-ring" cx="50" cy="50" r="40" />
+                            </svg>
+                            <div class="metric-value">
+                                <span id="energy-val">0</span>
+                                <span class="unit">kWh</span>
+                            </div>
+                        </div>
+                        <span class="metric-label">Energy Saved</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Interactive Elements -->
+        <div id="plant-tooltip" class="tooltip hidden"></div>
+        <div id="instruction-toast" class="toast hidden">Select a spot to plant! 🌱</div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
